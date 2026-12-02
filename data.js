@@ -146,6 +146,20 @@ const portfolioData = {
         {
             project: "Apache CloudStack",
             org: "Apache Software Foundation",
+            title: "Fixed domain resource limits reported wrongly",
+            url: "https://github.com/apache/cloudstack/pull/14293",
+            pr: "#14293",
+            merged: "Nov 2026",
+            points: [
+                "The domain list showed bucket and object storage limits as Unlimited, and backup limits had copy-paste bugs, so the UI disagreed with what was actually enforced",
+                "Root cause: the account limit lookup was used for a domain, so a domain without its own limit never fell back to its parent or the global default; switched to the domain lookup that enforcement uses",
+                "A reviewer found a remaining case; added the fallback and a test that fails without it. Rebased onto main at a committer's request, verified on a KVM lab and approved by two reviewers"
+            ],
+            technologies: ["Java", "Unit testing", "Code review"]
+        },
+        {
+            project: "Apache CloudStack",
+            org: "Apache Software Foundation",
             title: "Fixed a missing UI label, traced to its origin",
             url: "https://github.com/apache/cloudstack/pull/14163",
             pr: "#14163",
@@ -206,12 +220,11 @@ const portfolioData = {
             pr: "Open PRs",
             status: "In review",
             points: [
-                "#14293 (approved): a domain's bucket, object storage and backup limits were reported wrongly because of an account-vs-domain lookup; a committer verified the fix on a KVM lab",
                 "#14723 (approved): long S3 presigned template URLs failed to register because the database column held half of what the API accepted; verified on MySQL 8, upgrade tested by a committer",
                 "#14152 (approved): the whole console failed to load when a role denied listLdapConfigurations",
                 "#14722: the VM console failed with \"Duplicate key\" when a VM detail was stored twice; tests reproduce the reporter's exact error",
                 "#14889: the KVM agent looked up the storage pool once per volume when collecting volume stats, and lost every volume's stats when one failed; now one lookup per command, with tests",
-                "#14096: NAS backup restore failed when stored mount options carried stray whitespace; moved the fix server-side after review, with unit tests"
+                "#14096 (approved): NAS backup restore failed when stored mount options carried stray whitespace; moved the fix server-side after review, with unit tests"
             ],
             technologies: ["Java", "Vue", "Unit testing"]
         }
