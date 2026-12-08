@@ -220,6 +220,7 @@ const portfolioData = {
             pr: "Open PRs",
             status: "In review",
             points: [
+                "Added as a triage collaborator on apache/cloudstack by the project's PMC (Dec 2026): labelling, assigning and triaging issues and pull requests",
                 "#14723 (approved): long S3 presigned template URLs failed to register because the database column held half of what the API accepted; verified on MySQL 8, upgrade tested by a committer",
                 "#14152 (approved): the whole console failed to load when a role denied listLdapConfigurations",
                 "#14722: the VM console failed with \"Duplicate key\" when a VM detail was stored twice; tests reproduce the reporter's exact error",
