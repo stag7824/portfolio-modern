@@ -146,6 +146,20 @@ const portfolioData = {
         {
             project: "Apache CloudStack",
             org: "Apache Software Foundation",
+            title: "Fixed long template URLs failing to register",
+            url: "https://github.com/apache/cloudstack/pull/14723",
+            pr: "#14723",
+            merged: "Dec 2026",
+            points: [
+                "Registering a template or ISO from a long S3 presigned URL failed, because the database column held 1,024 characters while the API accepted 2,048",
+                "Reproduced it on MySQL 8 and widened vm_template.url to 2048 with a schema upgrade, so the database matches what registerTemplate and registerIso accept",
+                "Approved by two committers; the upgrade was tested on a KVM lab before merge"
+            ],
+            technologies: ["Java", "MySQL", "Schema upgrades"]
+        },
+        {
+            project: "Apache CloudStack",
+            org: "Apache Software Foundation",
             title: "Fixed domain resource limits reported wrongly",
             url: "https://github.com/apache/cloudstack/pull/14293",
             pr: "#14293",
@@ -221,7 +235,6 @@ const portfolioData = {
             status: "In review",
             points: [
                 "Added as a triage collaborator on apache/cloudstack by the project's PMC (Dec 2026): labelling, assigning and triaging issues and pull requests",
-                "#14723 (approved): long S3 presigned template URLs failed to register because the database column held half of what the API accepted; verified on MySQL 8, upgrade tested by a committer",
                 "#14152 (approved): the whole console failed to load when a role denied listLdapConfigurations",
                 "#14722: the VM console failed with \"Duplicate key\" when a VM detail was stored twice; tests reproduce the reporter's exact error",
                 "#14889: the KVM agent looked up the storage pool once per volume when collecting volume stats, and lost every volume's stats when one failed; now one lookup per command, with tests",
