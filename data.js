@@ -236,9 +236,8 @@ const portfolioData = {
             points: [
                 "Added as a triage collaborator on apache/cloudstack by the project's PMC (Dec 2026): labelling, assigning and triaging issues and pull requests",
                 "#14152 (approved): the whole console failed to load when a role denied listLdapConfigurations",
-                "#14722: the VM console failed with \"Duplicate key\" when a VM detail was stored twice; tests reproduce the reporter's exact error",
-                "#14889: the KVM agent looked up the storage pool once per volume when collecting volume stats, and lost every volume's stats when one failed; now one lookup per command, with tests",
-                "#14096 (approved): NAS backup restore failed when stored mount options carried stray whitespace; moved the fix server-side after review, with unit tests"
+                "#14722 (approved): the VM console failed with \"Duplicate key\" when a VM detail was stored twice; tests reproduce the reporter's exact error",
+                "#14889: the KVM agent looked up the storage pool once per volume when collecting volume stats, and lost every volume's stats when one failed; now one lookup per command, with tests"
             ],
             technologies: ["Java", "Vue", "Unit testing"]
         }
